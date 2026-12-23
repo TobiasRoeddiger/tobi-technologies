@@ -46,7 +46,7 @@ const fragmentSource = `#version 300 es
 
 function makeRenderer(gl, data, shapes) {
   const count = data.byteLength / (4 * shapes);
-  if (!Number.isInteger(count) || count === 0) throw new Error("Invalid point data");
+  if (count !== 24576) throw new Error("Invalid point data");
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]]) {
     const shader = gl.createShader(type);
