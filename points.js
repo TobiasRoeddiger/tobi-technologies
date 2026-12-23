@@ -78,35 +78,39 @@ function makeRenderer(gl, data, shapes) {
   };
 }
 
+function showPoster(stage) {
+  const image = new Image();
+  image.alt = "";
+  image.src = "assets/images/portrait-small.webp";
+  image.srcset = "assets/images/portrait-small.webp 880w, assets/images/portrait.webp 1254w";
+  image.sizes = "(max-width: 720px) 100vw, (max-width: 1500px) 50vw, 760px";
+  stage.prepend(image);
+}
+
 async function startCloud(stage) {
   const canvas = stage.querySelector("canvas");
-  const image = stage.querySelector("img");
   const controls = stage.querySelector(".shape-controls");
   const selectors = [...controls.querySelectorAll("[aria-pressed]")];
   const playback = controls.querySelector(".playback");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  if (navigator.connection?.saveData) return;
+  if (navigator.connection?.saveData) return showPoster(stage);
   const gl = canvas.getContext("webgl2", {
     alpha: false, antialias: false, depth: false, powerPreference: "low-power"
   });
-  if (!gl) return;
+  if (!gl) return showPoster(stage);
   const response = await fetch("assets/points.bin");
-  if (!response.ok) return;
+  if (!response.ok) return showPoster(stage);
   const render = makeRenderer(gl, await response.arrayBuffer(), selectors.length);
   const duration = 2100;
   const dwell = 3700;
-  let from = 0, to = 0, elapsed = 0;
-  let playing = !reduced.matches, inView = false, moving = false;
+  // Open halfway through the last transition, so the first profile forms from particles.
+  let playing = !reduced.matches, inView = false, moving = playing;
+  let from = playing ? selectors.length - 1 : 0, to = 0;
+  let elapsed = playing ? duration / 2 : 0;
   let timer, frame, last, pending;
 
-  // The original, detailed portrait stays visible until its points start moving.
   function draw() {
-    const t = elapsed / duration;
-    const portrait = from === 0 ? Math.max(0, 1 - t * 4) :
-                     to === 0 ? Math.max(0, t * 4 - 3) : 0;
-    image.style.opacity = portrait;
-    canvas.style.opacity = 1 - portrait;
-    if (portrait < 1) render(from, to, t);
+    render(from, to, elapsed / duration);
   }
 
   function tick(now) {
@@ -197,15 +201,18 @@ async function startCloud(stage) {
     inView = false;
     schedule();
     canvas.hidden = controls.hidden = true;
-    image.style.opacity = 1;
+    showPoster(stage);
   });
   document.addEventListener("visibilitychange", schedule);
   size.observe(stage);
   visibility.observe(stage);
-  choose(0);
+  draw();
+  schedule();
   canvas.hidden = controls.hidden = false;
 }
 
-startCloud(document.querySelector(".portrait")).catch(error => {
+const stage = document.querySelector(".portrait");
+startCloud(stage).catch(error => {
+  showPoster(stage);
   console.warn("Using the static portrait.", error);
 });
