@@ -158,6 +158,7 @@ h1 span { color: var(--mint); font-weight: 345; font-size: .89em; vertical-align
   margin-top: 27px;
   color: #b7bfbe;
 }
+.lead span { white-space: nowrap; }
 .portrait {
   mix-blend-mode: screen;
   position: absolute;
