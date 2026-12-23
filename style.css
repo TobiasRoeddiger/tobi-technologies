@@ -289,9 +289,8 @@ details[open] > summary .icon { transform: rotate(45deg); color: var(--mint); }
 .project + .project { padding-left: var(--space); border-left: 1px solid var(--line); }
 .project h3 { font-size: clamp(2.6rem, 4.1vw, 4.5rem); letter-spacing: -.05em; }
 .project .actions { align-content: start; }
-.project-details { margin-top: 24px; border-top: 1px solid var(--line); }
-.project-details summary { padding-block: 14px; gap: 12px; color: var(--muted); font-size: .96rem; }
-.project-details summary .icon { margin-left: auto; color: var(--mint); }
+.sensor-count { margin-top: 20px; color: var(--mint); font-weight: 500; }
+.project .description { margin-top: 10px; }
 .device { position: relative; isolation: isolate; height: clamp(215px, 22vw, 360px); margin-block: 38px 12px; }
 .device::before {
   position: absolute;
@@ -304,20 +303,6 @@ details[open] > summary .icon { transform: rotate(45deg); color: var(--mint); }
 }
 .device img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 25px 20px #0005); }
 .device .ring { transform: scale(1.13); }
-.specs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 8px 0 0;
-  padding-bottom: 12px;
-}
-.specs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 5px; }
-.specs div + div { border-left: 1px solid var(--line); padding-left: clamp(14px, 2vw, 36px); }
-.specs dt { font-size: .9rem; line-height: 1.35; color: var(--muted); }
-.specs dd { margin: 0; color: var(--mint); font-weight: 500; font-size: clamp(1.55rem, 2.25vw, 2.25rem); letter-spacing: -.04em; line-height: 1.12; }
-.specs div:has(a) { position: relative; }
-.specs a { display: inline-flex; gap: 4px; align-items: center; color: var(--ink); }
-.specs a::after { content: ""; position: absolute; inset: 0; }
-.specs .icon { width: 1rem; height: 1rem; color: var(--mint); }
 .outline .icon { color: var(--mint); }
 
 /* Team */
@@ -400,7 +385,7 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (hover: hover) {
   .primary:hover { background-color: #a9ffca; }
   .outline:hover { border-color: var(--mint); background-color: #7bf4ab0d; }
-  nav a:hover, .text-link:hover, summary:hover, .email a:hover, .specs a:hover, .description a:hover { color: var(--mint); }
+  nav a:hover, .text-link:hover, summary:hover, .email a:hover, .description a:hover { color: var(--mint); }
   .button:hover .icon, .text-link:hover .icon { transform: translateX(3px); }
   .copy:hover, .close:hover, .service summary:hover { background-color: #7bf4ab19; }
   .service summary:hover { border-color: var(--mint); }
@@ -421,9 +406,6 @@ html:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 920px) {
   nav { gap: 20px; }
-  .specs { grid-template-columns: 1fr 1.15fr .85fr; }
-  .specs dt { font-size: .8rem; }
-  .specs div + div { padding-left: 10px; }
   .team .wrap { gap: 5%; }
   .intro { min-height: 490px; padding-block: 60px; }
   h1 { font-size: 8vw; }
