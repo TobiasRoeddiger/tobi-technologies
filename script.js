@@ -1,79 +1,68 @@
-for(let i = 0, element; element = document.querySelectorAll('input[type="range"]')[i++];) {
-    rangeSlider.create(element, {
-        polyfill: true
-    });
+const menu = document.querySelector(".menu-toggle");
+const header = document.querySelector(".site-header");
+const mobile = window.matchMedia("(max-width: 720px)");
+
+function setMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
 }
 
-$(document).ready(function() {
-
-    let speedSlider = $('input[name="speed"]'),
-        spikesSlider = $('input[name="spikes"]'),
-        processingSlider = $('input[name="processing"]');
-
-    let $canvas = $('#blob canvas'),
-        canvas = $canvas[0],
-        renderer = new THREE.WebGLRenderer({
-            canvas: canvas,
-            context: canvas.getContext('webgl2'),
-            antialias: true,
-            alpha: true
-        }),
-        simplex = new SimplexNoise();
-
-    renderer.setSize($canvas.width(), $canvas.height());
-    renderer.setPixelRatio(window.devicePixelRatio || 1);
-
-    let scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(45, $canvas.width() / $canvas.height(), 0.1, 1000);
-
-    camera.position.z = 5;
-
-    let geometry = new THREE.SphereGeometry(.8, 128, 128);
-
-    let material = new THREE.MeshPhongMaterial({
-        color: 0xE4ECFA,
-        shininess: 100
-    });
-
-    let lightTop = new THREE.DirectionalLight(0xFFFFFF, .7);
-    lightTop.position.set(0, 500, 200);
-    lightTop.castShadow = true;
-    scene.add(lightTop);
-
-    let lightBottom = new THREE.DirectionalLight(0xFFFFFF, .25);
-    lightBottom.position.set(0, -500, 400);
-    lightBottom.castShadow = true;
-    scene.add(lightBottom);
-
-    let ambientLight = new THREE.AmbientLight(0x798296);
-    scene.add(ambientLight);
-
-    let sphere = new THREE.Mesh(geometry, material);
-
-    scene.add(sphere);
-
-    let update = () => {
-
-        let time = performance.now() * 0.00001 * speedSlider.val() * Math.pow(processingSlider.val(), 3),
-            spikes = spikesSlider.val() * processingSlider.val();
-
-        for(let i = 0; i < sphere.geometry.vertices.length; i++) {
-            let p = sphere.geometry.vertices[i];
-            p.normalize().multiplyScalar(1 + 0.3 * simplex.noise3D(p.x * spikes, p.y * spikes, p.z * spikes + time));
-        }
-
-        sphere.geometry.computeVertexNormals();
-        sphere.geometry.normalsNeedUpdate = true;
-        sphere.geometry.verticesNeedUpdate = true;
-
-    }
-
-    function animate() {
-        update();
-        renderer.render(scene, camera);
-        requestAnimationFrame(animate);
-    }
-
-    requestAnimationFrame(animate);
-
+menu.hidden = false;
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", event => {
+  if (!menu.contains(event.target)) setMenu(false);
 });
+header.addEventListener("focusout", event => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menu.focus();
+  }
+});
+mobile.addEventListener("change", () => setMenu(false));
+
+const imprint = document.querySelector("#imprint");
+imprint.addEventListener("toggle", () => {
+  if (imprint.open) imprint.scrollIntoView({ block: "nearest" });
+});
+
+const dialog = document.querySelector("dialog");
+if (dialog.showModal) {
+  for (const link of document.querySelectorAll("[data-call]")) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      dialog.showModal();
+    });
+  }
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) {
+      dialog.close();
+    }
+  });
+}
+
+if (navigator.clipboard?.writeText) {
+  for (const button of document.querySelectorAll(".copy")) {
+    const email = button.previousElementSibling;
+    const status = button.nextElementSibling;
+    let timer;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+        status.textContent = "Address copied";
+      } catch {
+        const selection = window.getSelection();
+        selection.selectAllChildren(email);
+        status.textContent = "Select Copy to copy the address";
+      }
+      timer = setTimeout(() => { status.textContent = ""; }, 3000);
+    });
+  }
+}
