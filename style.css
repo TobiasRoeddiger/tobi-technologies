@@ -176,54 +176,44 @@ h1 span { color: var(--mint); font-weight: 345; font-size: .89em; vertical-align
   mask-composite: intersect;
 }
 .registration { position: absolute; inset: 0; stroke: #bfffd773; pointer-events: none; }
-.sensor {
+.portrait canvas {
   position: absolute;
-  left: 54%;
-  top: 43.5%;
-  width: 32%;
-  height: 20%;
-  color: var(--mint);
-}
-.target, .target::after, .target::before {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-.target { transform: translate(-50%, -50%); background: #051d13a1; border: 1px solid #96ffbd88; }
-.target::before, .target::after { content: ""; }
-.target::before { width: 23px; height: 23px; border: 1px solid var(--mint); }
-.target::after { width: 9px; height: 9px; background: #e6fff0; box-shadow: 0 0 12px 4px #69ffaa; }
-.wire {
-  position: absolute;
-  left: 22px;
-  width: calc(86% - 22px);
+  inset: 0;
+  width: 100%;
   height: 100%;
-  fill: none;
-  stroke: #a1ffc9c9;
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
-.sensor-name {
+.shape-controls {
   position: absolute;
-  top: 100%;
-  left: 86%;
-  transform: translateX(-50%);
+  top: 84%;
+  right: 6%;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 11px;
-  background: #0a1913ee;
-  border: 1px solid #83eda786;
-  border-radius: 4px;
-  font: .72rem/1.5 var(--mono);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  transition: background-color .2s, color .2s;
+  transform: translateY(-50%);
 }
-.sensor-name .icon { width: 17px; height: 17px; }
-.sensor:is(:hover, :focus-visible) .sensor-name { color: var(--bg); background: var(--mint); }
-.sensor:is(:hover, :focus-visible) .target { box-shadow: 0 0 0 12px #7bf4ab2b; }
+.shape-controls button {
+  display: grid;
+  place-content: center;
+  width: 38px;
+  height: 44px;
+  color: #b7c8c0;
+}
+.shape-controls button[aria-pressed]::before {
+  content: "";
+  width: 30px;
+  height: 3px;
+  background: #64746d;
+  border-radius: 2px;
+}
+.shape-controls button[aria-pressed=true]::before { background: var(--mint); }
+.shape-controls button[aria-pressed]:hover::before { background: var(--ink); }
+.playback svg { width: 16px; height: 16px; fill: currentColor; }
+.playback:hover { color: var(--ink); }
+.playback .play-icon, .playback.paused .pause-icon { display: none; }
+.playback.paused .play-icon { display: block; }
+.reference { color: var(--ink); text-decoration: underline var(--mint); text-underline-offset: .21em; }
+.reference:hover { color: var(--mint); }
 
 /* Services */
 .services, .project { background: var(--surface); border-block: 1px solid var(--line); }
@@ -375,7 +365,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .actions { column-gap: 22px; }
   .button { padding-inline: 16px; gap: 12px; }
   .portrait { right: -5%; }
-  .sensor-name { font-size: .66rem; }
   .split { gap: 6%; }
   .service { --space: 28px; }
   .city { inset-inline-start: 39%; }
@@ -389,8 +378,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero .actions { margin-top: 24px; }
   .hero .text-link { display: none; }
   .portrait { width: 59%; right: -5%; }
-  .sensor-name { left: 70%; }
-  .wire { width: calc(70% - 22px); }
   .service { --space: 22px; padding-block: 32px; }
   .service summary { top: 32px; }
   .service p, .steps p { font-size: .94rem; }
@@ -455,10 +442,10 @@ html:has(dialog[open]) { overflow: hidden; }
     align-self: center;
     margin: 4px -6% -12%;
   }
+  .shape-controls { top: 81%; right: 3%; }
+  .shape-controls button { width: 34px; }
+  .shape-controls button[aria-pressed]::before { width: 25px; }
   .portrait img { mask-image: linear-gradient(black 66%, transparent 92%); }
-  .target { width: 36px; height: 36px; }
-  .wire { left: 18px; width: calc(70% - 18px); }
-  .sensor-name { padding: 6px 8px; gap: 4px; }
   .columns, .split { grid-template-columns: 1fr; gap: 0; }
   .service { padding-inline: 0; }
   .service + .service { border: 0; border-top: 1px solid var(--line); }
@@ -483,20 +470,11 @@ html:has(dialog[open]) { overflow: hidden; }
   dialog .eyebrow::before { display: none; }
 }
 @media (max-width: 380px) {
-  .sensor-name { left: 54%; font-size: .58rem; }
-  .wire { width: calc(54% - 18px); }
   .steps summary { font-size: 1.06rem; gap: 10px; }
   .bar { column-gap: 10px; }
   .hero .button, .contact .button { font-size: .88rem; padding-inline: 12px; gap: 8px; }
   dialog { padding: 32px 18px; }
   dialog .email a { font-size: .88rem; }
-}
-@keyframes echo {
-  from { transform: scale(1); opacity: .95; }
-  to { transform: scale(2.9); opacity: 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .target::before { animation: echo 2s ease-out 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
