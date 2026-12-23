@@ -328,7 +328,8 @@ details[open] > summary .icon { transform: rotate(45deg); color: var(--mint); }
   padding-block: clamp(68px, 6vw, 100px);
 }
 .team figure { margin: 0 auto; max-width: 380px; }
-.team img { width: 100%; border-radius: 8px; }
+.team-photo { overflow: hidden; border-radius: 8px; }
+.team-photo img { width: 100%; transform: scale(1.14); transform-origin: 50% 13%; }
 .team figcaption { margin-top: 16px; font-size: 1.2rem; font-weight: 520; letter-spacing: -.025em; }
 .team figcaption span { display: block; font-size: .95rem; font-weight: 400; color: var(--muted); letter-spacing: -.01em; }
 .team .description { max-width: 56ch; }
@@ -511,7 +512,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .team .wrap > div { display: contents; }
   .team .eyebrow, .team h2 { order: -1; }
   .team figure { margin: 28px 0 0; display: flex; gap: 17px; align-items: center; }
-  .team img { width: min(27vw, 120px); }
+  .team-photo { flex: 0 0 min(27vw, 120px); }
   .team figcaption { margin: 0; font-size: 1.08rem; line-height: 1.35; }
   .team figcaption span { margin-top: 5px; font-size: .88rem; }
   .team .text-link { justify-self: start; text-align: left; }
