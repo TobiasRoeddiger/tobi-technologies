@@ -215,7 +215,7 @@ h1 span { color: var(--mint); font-weight: 345; font-size: .89em; vertical-align
 .playback.paused .play-icon { display: block; }
 
 /* Services */
-.services, .project { background: var(--surface); border-block: 1px solid var(--line); }
+.services, .projects { background: var(--surface); border-block: 1px solid var(--line); }
 .columns { display: grid; grid-template-columns: repeat(3, 1fr); }
 .service {
   --space: clamp(30px, 3.4vw, 56px);
@@ -253,7 +253,7 @@ h1 span { color: var(--mint); font-weight: 345; font-size: .89em; vertical-align
 .service details p { padding-top: 18px; border-top: 1px solid var(--line); color: #e0e6e2; }
 details[open] > summary .icon { transform: rotate(45deg); color: var(--mint); }
 
-/* Approach and project */
+/* Approach */
 .split {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -275,8 +275,21 @@ details[open] > summary .icon { transform: rotate(45deg); color: var(--mint); }
 .steps span { color: var(--mint); font: .82rem var(--mono); letter-spacing: .05em; }
 .steps .icon, #imprint .icon { margin-left: auto; flex-shrink: 0; }
 .steps p { padding: 0 32px 28px 40px; margin: -4px 0 0; max-width: 64ch; }
-.project .split { align-items: center; overflow: clip; }
-.device { position: relative; isolation: isolate; }
+
+/* Featured projects */
+.projects { padding-block: clamp(68px, 6vw, 100px); overflow: clip; }
+.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+.project {
+  --space: 5vw;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+.project:first-child { padding-right: var(--space); }
+.project + .project { padding-left: var(--space); border-left: 1px solid var(--line); }
+.project h3 { font-size: clamp(2.6rem, 4.1vw, 4.5rem); letter-spacing: -.05em; }
+.project .actions { align-content: start; }
+.device { position: relative; isolation: isolate; height: clamp(215px, 22vw, 360px); margin-block: 38px 12px; }
 .device::before {
   position: absolute;
   content: "";
@@ -286,7 +299,8 @@ details[open] > summary .icon { transform: rotate(45deg); color: var(--mint); }
   background-size: 48px 48px, 48px 48px, auto;
   mask-image: radial-gradient(closest-side, black 40%, transparent);
 }
-.device img { width: 100%; filter: drop-shadow(0 25px 20px #0005); }
+.device img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 25px 20px #0005); }
+.device .ring { transform: scale(1.13); }
 .outline .icon { color: var(--mint); }
 
 /* Contact and imprint */
@@ -452,11 +466,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .illustration { width: 48px; margin-bottom: 16px; }
   .split { gap: 35px; }
   .steps summary { padding-block: 20px; }
-  .device { width: min(88%, 375px); margin: 0 auto; }
-  .project-copy { display: contents; }
-  .project .split { gap: 0; }
-  .project-copy .eyebrow, .project-copy h2 { order: -1; }
-  .device { margin-block: 34px 14px; }
+  .project-grid { grid-template-columns: 1fr; gap: 0; }
+  .project { --space: 0; }
+  .project + .project { border: 0; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 48px; }
+  .device { height: min(60vw, 310px); margin-block: 34px 10px; }
   .contact h2 { font-size: clamp(2.5rem, 10.1vw, 4rem); }
   .contact .actions { margin-top: 30px; gap: 17px; }
   .contact { padding-bottom: 0; display: flex; flex-direction: column-reverse; gap: 16px; }
