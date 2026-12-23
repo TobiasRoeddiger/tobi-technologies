@@ -213,8 +213,6 @@ h1 span { color: var(--mint); font-weight: 345; font-size: .89em; vertical-align
 .playback:hover { color: var(--ink); }
 .playback .play-icon, .playback.paused .pause-icon { display: none; }
 .playback.paused .play-icon { display: block; }
-.reference { color: var(--ink); text-decoration: underline var(--mint); text-underline-offset: .21em; }
-.reference:hover { color: var(--mint); }
 
 /* Services */
 .services, .project { background: var(--surface); border-block: 1px solid var(--line); }
@@ -289,7 +287,6 @@ details[open] > summary .icon { transform: rotate(45deg); color: var(--mint); }
   mask-image: radial-gradient(closest-side, black 40%, transparent);
 }
 .device img { width: 100%; filter: drop-shadow(0 25px 20px #0005); }
-.project-copy .description + .description { margin-top: 14px; }
 .outline .icon { color: var(--mint); }
 
 /* Contact and imprint */
