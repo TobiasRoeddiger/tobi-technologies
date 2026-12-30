@@ -17,7 +17,7 @@
   const panel = document.createElement('aside');
   panel.className = 'analytics-choice';
   panel.id = 'analytics-choice';
-  panel.setAttribute('aria-label', 'Cookie settings');
+  panel.setAttribute('aria-label', 'Cookies');
   panel.setAttribute('aria-describedby', 'analytics-summary');
   panel.hidden = true;
   panel.innerHTML = `
@@ -26,7 +26,7 @@
       <button type="button" class="ac-more" aria-expanded="false" aria-controls="ac-details">Details</button>
       <button type="button" data-choice="no">Decline</button>
       <button type="button" data-choice="yes">Accept</button>
-      <button type="button" class="ac-close" aria-label="Close cookie settings" hidden>
+      <button type="button" class="ac-close" aria-label="Close cookie notice" hidden>
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg>
       </button>
     </div>
@@ -35,7 +35,7 @@
       <p>With your consent, TOBI Technologies UG (haftungsbeschränkt) uses Google Analytics to understand how visitors find this site, which pages they visit and which links they click. This helps us improve the site.</p>
       <p>Google Ireland Limited receives cookie identifiers, browser and device information, referral sources and usage data. Google may process this data in the US. We use analytics cookies for up to 180 days and keep advertising features off.</p>
       <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="mailto:info@tobi-technologies.com">Contact us</a></p>
-      <p>We remember your choice in this browser for 180 days. You can withdraw consent at any time by selecting “Cookie settings” in the footer. This does not affect processing that took place before withdrawal.</p>
+      <p>We remember your choice in this browser for 180 days. You can withdraw consent at any time by selecting “Cookies” in the footer. This does not affect processing that took place before withdrawal.</p>
     </div>`;
   panel.dataset.site = brand;
   const settings = document.querySelector('footer [data-cookie-settings]');
