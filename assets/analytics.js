@@ -21,7 +21,7 @@
   panel.setAttribute('aria-describedby', 'analytics-summary');
   panel.hidden = true;
   panel.innerHTML = `
-    <p id="analytics-summary">We use optional cookies to understand how people use our website and make it better. Data may be processed abroad.</p>
+    <p id="analytics-summary">We use optional cookies to understand how people use our website and make it better.</p>
     <div class="ac-actions">
       <button type="button" class="ac-more" aria-expanded="false" aria-controls="ac-details">Details</button>
       <button type="button" data-choice="no">Decline</button>
@@ -35,21 +35,11 @@
       <p>With your consent, TOBI Technologies UG (haftungsbeschränkt) uses Google Analytics to understand how visitors find this site, which pages they visit and which links they click. This helps us improve the site.</p>
       <p>Google Ireland Limited receives cookie identifiers, browser and device information, referral sources and usage data. Google may process this data in the US. We use analytics cookies for up to 180 days and keep advertising features off.</p>
       <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="mailto:info@tobi-technologies.com">Contact us</a></p>
-      <p>We remember your choice in this browser for 180 days. You can withdraw consent at any time using the cookie icon at the bottom left. This does not affect processing that took place before withdrawal.</p>
+      <p>We remember your choice in this browser for 180 days. You can withdraw consent at any time by selecting “Cookie settings” in the footer. This does not affect processing that took place before withdrawal.</p>
     </div>`;
   panel.dataset.site = brand;
-  const settings = document.createElement('button');
-  settings.type = 'button';
-  settings.hidden = true;
-  settings.setAttribute('data-cookie-settings', '');
-  settings.setAttribute('aria-label', 'Cookie settings');
-  settings.title = 'Cookie settings';
-  settings.innerHTML = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21.5 12.5A9.5 9.5 0 1 1 11.5 2.5a5 5 0 0 0 5 5 5 5 0 0 0 5 5Z"/>
-      <path d="M8.2 9h.1M7.8 15h.1M13 16.5h.1M12 12h.1" stroke-width="2.5"/>
-    </svg>`;
-  document.body.append(settings, panel);
+  const settings = document.querySelector('footer [data-cookie-settings]');
+  document.body.append(panel);
   const close = panel.querySelector('.ac-close');
   const more = panel.querySelector('.ac-more');
   const details = panel.querySelector('#ac-details');
@@ -77,7 +67,7 @@
   function show(open, reopened = false) {
     expand(false);
     panel.hidden = !open;
-    settings.hidden = open || !allowed();
+    settings.hidden = !state;
     settings.setAttribute('aria-expanded', String(open));
     if (open) {
       restoreFocus = reopened;

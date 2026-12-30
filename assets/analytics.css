@@ -1,24 +1,35 @@
-/* Once opted in, visitors can reopen their choice without a footer link. */
-[data-cookie-settings] {
-  position: fixed;
-  inset: auto auto calc(10px + env(safe-area-inset-bottom, 0px)) 12px;
-  z-index: 2147483646;
-  display: grid;
-  place-items: center;
+/* Once a choice is saved, it can be changed from the footer. */
+footer [data-cookie-settings] {
   appearance: none;
+  border: 0;
+  background: none;
   padding: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid #ffffff35;
-  background: rgb(24 25 26 / 90%);
-  color: #eeeff0;
-  box-shadow: 0 2px 6px #0001;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  min-height: 36px;
   cursor: pointer;
+  text-underline-offset: .2em;
 }
-[data-cookie-settings]:hover { background: #222 }
-[data-cookie-settings]:focus-visible { outline: 2px solid #fff; outline-offset: -4px }
-[data-cookie-settings] svg { width: 19px; height: 19px }
+footer [data-cookie-settings]:hover { text-decoration: underline }
+footer [data-cookie-settings]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.site-footer nav:has([data-cookie-settings]) { flex-wrap: wrap; justify-content: center; row-gap: 0 }
+.site-footer [data-cookie-settings] { font-weight: 600; min-height: 44px }
+.footline [data-cookie-settings] { margin-left: auto }
+@media (min-width: 721px) {
+  .footline [data-cookie-settings]:not([hidden]) + .text-link { margin-left: 0 }
+}
+@media (max-width: 720px) {
+  .footline [data-cookie-settings] { order: 1 }
+  .footline:has([data-cookie-settings]:not([hidden])) p { width: auto }
+}
+@media (max-width: 690px) {
+  .foot:has([data-cookie-settings]:not([hidden])) span { width: 100% }
+}
+@media (max-width: 430px) {
+  .site-footer nav:has([data-cookie-settings]:not([hidden])) { column-gap: .8rem; font-size: .81rem }
+}
 .analytics-choice {
   --ac-gap: clamp(10px, 1.3vw, 18px);
   --ac-bottom: calc(var(--ac-gap) + env(safe-area-inset-bottom, 0px));
@@ -93,7 +104,7 @@
 .analytics-choice [data-choice="yes"] { background: var(--mint, var(--highlight-color, var(--accent))) }
 .analytics-choice[data-site="OpenRing"] [data-choice="no"] { background: #aaabad }
 .analytics-choice [data-choice]:hover { filter: brightness(1.09) }
-.analytics-choice .ac-close { display: grid; place-items: center; min-width: 26px }
+.analytics-choice .ac-close:not([hidden]) { display: grid; place-items: center; min-width: 26px }
 .analytics-choice #ac-details { margin-top: 10px; border-top: 1px solid #ffffff21 }
 .analytics-choice #ac-details p { margin: 10px 0 3px }
 .analytics-choice #ac-details a { color: #eee !important; text-decoration: underline; text-underline-offset: .15em }
