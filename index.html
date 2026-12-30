@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="A human profile formed from thousands of green points">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="script.js" defer></script>
   <script src="points.js" defer></script>
 </head>
@@ -40,7 +40,7 @@
         <a href="#services">Services</a>
         <a href="#projects">Projects</a>
         <a href="#approach">Approach</a>
-        <a href="#team">Team</a>
+        <a href="#mission">Mission</a>
       </nav>
       <a class="button outline" href="#contact">Get in touch <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
@@ -131,7 +131,6 @@
             <div class="device">
               <img src="assets/images/rendering.png" alt="Exploded view of the OpenEarable earbud showing the circuit board, battery and earpiece" width="706" height="616" loading="lazy">
             </div>
-            <p class="sensor-count">7 sensors per earbud</p>
             <p class="description">OpenEarable gives researchers a head start on new health features and hands-free controls for earbuds. Teams can build on each other’s work and test ideas without designing their own hardware.</p>
             <div class="actions">
               <a class="button outline" href="https://open-earable.teco.edu/">Explore OpenEarable <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -141,12 +140,12 @@
           <article class="project" aria-labelledby="openring-title">
             <h3 id="openring-title">OpenRing</h3>
             <div class="device">
-              <img class="ring" src="assets/images/openring.webp" alt="Exploded view of OpenRing showing the sensor board and curved battery between the inner and outer shells" width="1512" height="1512" loading="lazy">
+              <img class="ring" src="assets/images/openring.webp?v=2" alt="Exploded view of OpenRing showing the black outer shell, flexible circuit board and clear inner layer" width="2200" height="1650" loading="lazy">
             </div>
-            <p class="sensor-count">6 sensors per ring</p>
             <p class="description">OpenRing gives teams the freedom to decide what a smart ring measures and how it responds. They can build apps around each wearer’s goals and test how useful the feedback is in daily life.</p>
             <div class="actions">
-              <a class="button outline" href="mailto:info@tobi-technologies.com?subject=OpenRing%20inquiry">Ask about OpenRing <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="button outline" href="https://ring.openwearables.com/">Explore OpenRing <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="text-link" href="https://shop.openwearables.com/products/openring-1-0-developer-starter-bundle" aria-label="Pre-order OpenRing">Pre-order <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
           </article>
         </div>
@@ -181,20 +180,21 @@
       </div>
     </section>
 
-    <section id="team" class="team" aria-labelledby="team-title">
-      <div class="wrap">
+    <section id="mission" class="team" aria-labelledby="mission-title">
+      <div class="wrap" id="team">
         <figure>
           <div class="team-photo">
             <img src="assets/images/tobias-roeddiger.jpg" width="400" height="400" loading="lazy" alt="Dr. Tobias Röddiger giving a talk">
           </div>
-          <figcaption>Dr. Tobias Röddiger <span>Founder, TOBI Technologies</span></figcaption>
+          <figcaption>
+            Dr. Tobias Röddiger <span>Founder, TOBI Technologies</span>
+            <a class="text-link" href="https://scholar.google.com/citations?user=Euah2tUAAAAJ" aria-label="Dr. Tobias Röddiger’s publications on Google Scholar">Google Scholar <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </figcaption>
         </figure>
         <div>
-          <p class="eyebrow">Our team</p>
-          <h2 id="team-title">How do we build intelligent systems that understand people?</h2>
-          <p class="description">We want the next generation of wearables to know when to help and when to stay out of the way. Our engineers and researchers combine sensing with on-device AI so a device can learn your routines and adapt as they change.</p>
-          <p class="description">Dr. Tobias Röddiger founded TOBI Technologies in 2023. His research into how earbuds can sense human activity earned him the <a href="https://www.informatik.kit.edu/english/11147_13750.php">Helmholtz Doctoral Prize</a>.</p>
-          <a class="text-link" href="https://scholar.google.com/citations?user=Euah2tUAAAAJ">Publications on Google Scholar <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="eyebrow">Our mission</p>
+          <h2 id="mission-title">We build AI for the way people live and work.</h2>
+          <p class="description">Whether your idea fits on a finger or fills a room, we build the hardware and software to bring it to life. We use on-device AI to interpret sensor data so the system can recognize what people are doing and offer support at the right moment.</p>
         </div>
       </div>
     </section>
