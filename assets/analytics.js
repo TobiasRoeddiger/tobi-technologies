@@ -109,11 +109,10 @@
     gtag('consent', 'update', {analytics_storage: 'granted'});
     if (initialized) return;
     initialized = true;
-    gtag('js', new Date());
     let referrer = '';
     try { referrer = new URL(document.referrer).origin; } catch { /* Direct visit. */ }
-    gtag('config', measurementId, {
-      send_page_view: false,
+    // New containers can fire on initialization, before the per-ID config runs.
+    gtag('set', {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       page_location: page.href,
@@ -124,6 +123,8 @@
       cookie_update: false,
       cookie_flags: 'SameSite=Lax;Secure'
     });
+    gtag('js', new Date());
+    gtag('config', measurementId);
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';
@@ -154,6 +155,12 @@
   }
 
   function pageView() {
+    // GA4 sends the initial page_view itself. Only simulate it locally or
+    // send it on a return from the browser's back/forward cache.
+    if (!preview && !initialized) {
+      enableTag();
+      return;
+    }
     record('page_view', {page: location.pathname.endsWith('/media.html') ? 'Media' : brand});
   }
 
