@@ -289,6 +289,9 @@ details[open] > summary .icon { transform: rotate(45deg); color: var(--mint); }
 .project + .project { padding-left: var(--space); border-left: 1px solid var(--line); }
 .project h3 { font-size: clamp(2.6rem, 4.1vw, 4.5rem); letter-spacing: -.05em; }
 .project .actions { align-content: start; }
+.ring-order { display: grid; justify-items: start; }
+.ring-order .text-link { min-height: 32px; }
+.ring-order small { font-size: .8rem; color: var(--muted); }
 .project .description { margin-top: 20px; }
 .device { position: relative; isolation: isolate; height: clamp(215px, 22vw, 360px); margin-block: 38px 12px; }
 .device::before {
@@ -490,6 +493,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .steps summary { padding-block: 20px; }
   .project-grid { grid-template-columns: 1fr; gap: 0; }
   .project { --space: 0; }
+  .project .actions { column-gap: 16px; }
+  .project .button { padding-inline: 16px; gap: 12px; }
   .project + .project { border: 0; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 48px; }
   .device { height: min(60vw, 310px); margin-block: 34px 10px; }
   .team .wrap { grid-template-columns: 1fr; gap: 0; }
