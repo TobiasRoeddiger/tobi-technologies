@@ -1,0 +1,136 @@
+/* Once opted in, visitors can reopen their choice without a footer link. */
+[data-cookie-settings] {
+  position: fixed;
+  inset: auto auto calc(10px + env(safe-area-inset-bottom, 0px)) 12px;
+  z-index: 2147483646;
+  display: grid;
+  place-items: center;
+  appearance: none;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #ffffff35;
+  background: rgb(24 25 26 / 90%);
+  color: #eeeff0;
+  box-shadow: 0 2px 6px #0001;
+  cursor: pointer;
+}
+[data-cookie-settings]:hover { background: #222 }
+[data-cookie-settings]:focus-visible { outline: 2px solid #fff; outline-offset: -4px }
+[data-cookie-settings] svg { width: 19px; height: 19px }
+.analytics-choice {
+  --ac-gap: clamp(10px, 1.3vw, 18px);
+  --ac-bottom: calc(var(--ac-gap) + env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  inset: auto auto var(--ac-bottom) var(--ac-gap);
+  width: min(358px, 100% - var(--ac-gap) * 2);
+  max-height: calc(100dvh - var(--ac-bottom) - var(--ac-gap));
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  z-index: 2147483646;
+  padding: 13px 15px 11px;
+  border-radius: 14px;
+  color: #f3f4f4;
+  background: rgb(24 25 26 / 94%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid #ffffff20;
+  box-shadow: 0 3px 14px #00000014;
+  text-align: left;
+  letter-spacing: normal;
+  color-scheme: dark;
+}
+.analytics-choice[hidden], .analytics-choice [hidden], [data-cookie-settings][hidden] { display: none }
+.analytics-choice p {
+  margin: 0;
+  color: #dadbdd;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: -.006em;
+  text-wrap: pretty;
+}
+.analytics-choice .ac-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+.analytics-choice button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.25;
+  min-height: 34px;
+  cursor: pointer;
+  color: inherit;
+}
+.analytics-choice button:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+.analytics-choice .ac-more {
+  color: #c8c9ca;
+  margin-right: auto;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-color: #ffffff70;
+}
+.analytics-choice .ac-more:hover { color: white; text-decoration-color: currentColor }
+.analytics-choice [data-choice] {
+  flex: 0 1 82px;
+  min-width: max-content;
+  padding: 6px 10px;
+  background: #c9cacc;
+  color: #141517;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-weight: 550;
+}
+/* Match the page accent and keep the two options equally legible. */
+.analytics-choice [data-choice="yes"] { background: var(--mint, var(--highlight-color, var(--accent))) }
+.analytics-choice[data-site="OpenRing"] [data-choice="no"] { background: #aaabad }
+.analytics-choice [data-choice]:hover { filter: brightness(1.09) }
+.analytics-choice .ac-close { display: grid; place-items: center; min-width: 26px }
+.analytics-choice #ac-details { margin-top: 10px; border-top: 1px solid #ffffff21 }
+.analytics-choice #ac-details p { margin: 10px 0 3px }
+.analytics-choice #ac-details a { color: #eee !important; text-decoration: underline; text-underline-offset: .15em }
+/* Keep the imprint reachable even without a choice. */
+body:has(.analytics-choice:not([hidden])) > footer {
+  padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .analytics-choice button { min-height: 40px }
+  .analytics-choice .ac-actions { gap: 6px }
+}
+/* Share the bottom row with the OpenWearables badge while the choice is open. */
+@media (max-width: 960px) {
+  body:has(.openwearable-badge) .analytics-choice { --ac-bottom: calc(56px + env(safe-area-inset-bottom, 0px)) }
+  body:has(.openwearable-badge):has(.analytics-choice:not([hidden])) > footer {
+    padding-bottom: calc(14rem + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.analytics-choice:not([hidden])) .ring-hero :is(.hero-link, .hero-cue) {
+    bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    transform: none;
+    padding: 0 14px;
+    min-height: 46px;
+    line-height: 46px;
+  }
+  body:has(.analytics-choice:not([hidden])) .ring-hero .hero-link { font-size: clamp(11px, 3.35vw, 14px) }
+  body:has(.analytics-choice:not([hidden])) .ring-hero .hero-cue {
+    flex-direction: row;
+    gap: 7px;
+    letter-spacing: .14em;
+  }
+  body:has(.analytics-choice:not([hidden])) .ring-hero .hero-cue::after {
+    content: "↓";
+    font-size: 15px;
+    width: auto;
+    height: auto;
+    background: none;
+    animation: none;
+  }
+}
